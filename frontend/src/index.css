@@ -1,0 +1,345 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+
+:root {
+  --bg-color: #ffffff;
+  --text-primary: #000000;
+  --text-secondary: #71717a;
+  --border-color: #e4e4e7;
+  --accent-color: #000000;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  min-height: 100vh;
+}
+
+.welcome-layout {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 80px;
+  align-items: start;
+  margin-top: 40px;
+}
+
+.recovery-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  margin-bottom: 30px;
+}
+
+@media (max-width: 768px) {
+  .welcome-layout,
+  .recovery-layout {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+.app-container {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 60px 5%; /* fluid full-page horizontal layout */
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+/* Remove all panel styling, shadows, background boxes */
+.glass-panel {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Minimalist Divider Sections */
+.glass-panel + .glass-panel,
+section + section,
+.grid-dashboard > section + section {
+  border-top: 1px solid var(--border-color);
+  padding-top: 48px !important;
+  margin-top: 12px;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  margin-bottom: 20px;
+  text-transform: lowercase;
+}
+
+.brand-title {
+  font-size: 1.2rem;
+  font-weight: 500;
+  background: none !important;
+  -webkit-text-fill-color: initial !important;
+  color: var(--text-primary) !important;
+  text-transform: lowercase;
+}
+
+.brand-title::after {
+  content: '.';
+  color: var(--text-secondary);
+}
+
+.header-brand {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 24px;
+}
+
+/* Simple text link overrides for buttons in header */
+.header-brand button {
+  font-size: 0.85rem;
+}
+
+/* Text Links and Underlines */
+a {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--text-secondary);
+}
+
+/* Minimalist Status indicator text */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  background: transparent !important;
+  color: var(--text-primary) !important;
+  border: none !important;
+  padding: 0 !important;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-transform: lowercase;
+}
+
+.status-badge::before {
+  content: '[';
+  color: var(--text-secondary);
+  margin-right: 4px;
+}
+
+.status-badge::after {
+  content: ']';
+  color: var(--text-secondary);
+  margin-left: 4px;
+}
+
+/* Ultra Minimalist Form Inputs - Bottom Border Only */
+.form-group {
+  margin-bottom: 24px;
+}
+
+.form-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+  text-transform: lowercase;
+  letter-spacing: 0.02em;
+}
+
+.form-input {
+  width: 100%;
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid var(--border-color) !important;
+  border-radius: 0 !important;
+  padding: 8px 0 !important;
+  color: var(--text-primary) !important;
+  font-family: inherit;
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease;
+}
+
+.form-input:focus {
+  outline: none;
+  border-bottom-color: var(--accent-color) !important;
+}
+
+select.form-input {
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+/* Border Outline Buttons - Clean Lowercase */
+.btn {
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  padding: 8px 16px;
+  border-radius: 0;
+  font-weight: 400;
+  font-size: 0.85rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.15s ease;
+  text-transform: lowercase;
+}
+
+.btn:hover {
+  background: var(--text-primary);
+  color: var(--bg-color);
+  border-color: var(--text-primary);
+}
+
+.btn-primary {
+  border-color: var(--accent-color);
+  background: var(--accent-color);
+  color: var(--bg-color);
+}
+
+.btn-primary:hover {
+  background: transparent;
+  color: var(--text-primary);
+  border-color: var(--accent-color);
+}
+
+.btn-secondary {
+  border-color: var(--border-color);
+}
+
+.btn-danger {
+  color: #ef4444;
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+.btn-danger:hover {
+  background: #ef4444;
+  color: #ffffff;
+  border-color: #ef4444;
+}
+
+.btn:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+
+/* Horizontal Responsive Dashboard layout */
+.grid-dashboard {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)) !important;
+  gap: 60px !important;
+}
+
+/* Heir form inputs horizontal layout grid */
+form > div:last-of-type {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)) !important;
+  gap: 32px !important;
+}
+
+/* Recovery Portal layout split horizontally */
+.app-container > main[class*="recover"] > div:first-of-type {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)) !important;
+  gap: 60px !important;
+}
+
+/* Flat Biometric Check-in Button */
+.biometric-button-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 0;
+}
+
+.biometric-ring {
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: transparent !important;
+  border: 1px solid var(--border-color) !important;
+  padding: 12px 24px !important;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.biometric-ring:hover {
+  border-color: var(--accent-color) !important;
+  background: var(--accent-color) !important;
+}
+
+.biometric-ring:hover .biometric-icon {
+  color: var(--bg-color) !important;
+}
+
+.biometric-icon {
+  font-size: 0.9rem;
+  color: var(--text-primary);
+}
+
+.biometric-icon::after {
+  content: ' verify biometric check-in';
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 400;
+  text-transform: lowercase;
+}
+
+/* Upload dropzone styling */
+.upload-dropzone {
+  border: 1px dashed var(--border-color);
+  border-radius: 0;
+  padding: 32px 20px;
+  text-align: center;
+  cursor: pointer;
+  background: transparent;
+  text-transform: lowercase;
+}
+
+.upload-dropzone:hover {
+  border-color: var(--accent-color);
+}
+
+/* Developer panel styled as thin horizontal bar */
+.glass-panel[style*="amber"] {
+  border-top: 1px solid var(--border-color) !important;
+  border-bottom: 1px solid var(--border-color) !important;
+  padding: 12px 0 !important;
+  font-size: 0.8rem;
+  text-transform: lowercase;
+}
+
+.glass-panel[style*="amber"] span {
+  color: var(--text-secondary) !important;
+}
+
+.glass-panel[style*="amber"] button {
+  border-color: var(--border-color);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-color);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+}
